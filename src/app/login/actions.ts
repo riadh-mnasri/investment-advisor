@@ -2,17 +2,18 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { SESSION_COOKIE, getAppPassword } from "@/lib/auth";
+import { SESSION_COOKIE, checkPassword, sessionToken } from "@/lib/auth";
 
 export async function login(formData: FormData) {
   const password = formData.get("password");
 
-  if (password !== getAppPassword()) {
+  const token = await sessionToken();
+  if (!token || !(await checkPassword(password))) {
     redirect("/login?error=1");
   }
 
   const cookieStore = await cookies();
-  cookieStore.set(SESSION_COOKIE, getAppPassword(), {
+  cookieStore.set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: true,
     sameSite: "lax",

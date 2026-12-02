@@ -25,7 +25,7 @@ Application personnelle de suivi des marchés et d'aide à la décision d'invest
 npm install
 ```
 
-Copier `.env.local.example` vers `.env.local` et adapter le mot de passe (`APP_PASSWORD`). À défaut, le mot de passe par défaut `Invest2026!` s'applique.
+Copier `.env.local.example` vers `.env.local` et adapter le mot de passe (`APP_PASSWORD`). Sans cette variable, la connexion est refusée (aucun mot de passe par défaut).
 
 ## Lancer en local
 

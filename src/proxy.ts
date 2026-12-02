@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { SESSION_COOKIE, getAppPassword } from "@/lib/auth";
+import { SESSION_COOKIE, isValidSession } from "@/lib/auth";
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (pathname.startsWith("/login") || pathname.startsWith("/_next") || pathname === "/favicon.ico") {
@@ -11,7 +11,7 @@ export function proxy(request: NextRequest) {
 
   const session = request.cookies.get(SESSION_COOKIE)?.value;
 
-  if (session === getAppPassword()) {
+  if (await isValidSession(session)) {
     return NextResponse.next();
   }
 

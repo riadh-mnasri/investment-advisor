@@ -25,7 +25,7 @@ Personal application to track markets and support investment decisions: macro da
 npm install
 ```
 
-Copy `.env.local.example` to `.env.local` and set your own password (`APP_PASSWORD`). Otherwise, the default password `Invest2026!` applies.
+Copy `.env.local.example` to `.env.local` and set your own password (`APP_PASSWORD`). Without it, login is refused (there is no default password).
 
 ## Run locally
 
